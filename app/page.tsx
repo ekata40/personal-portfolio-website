@@ -1,3 +1,10 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: { absolute: "Digital Marketing Consultant in Nepal | Ekta Upadhyay" },
+  description: "Ekta Upadhyay is a digital marketing consultant in Nepal. Get custom AI-powered strategies to grow sales for small and midsize businesses in Nepal and abroad.",
+};
+
 import Link from "next/link";
 import {Heading,Button,CTA} from "@/components/ui";
 import {services} from "@/content/services";
