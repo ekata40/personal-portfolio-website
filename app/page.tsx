@@ -6,8 +6,8 @@ import { posts } from "@/content/blog-posts";
 import { services } from "@/content/services";
 
 export const metadata: Metadata = {
-  title: { absolute: "AI Digital Marketing in Nepal | Ekta Upadhyay" },
-  description: "Ekta Upadhyay helps businesses in Nepal use AI for digital marketing. Explore strategy, content, and automation services or book a consultation.",
+  title: { absolute: "Digital Marketing Consultant for Small Businesses in Nepal" },
+  description: "Ekta Upadhyay helps small businesses in Nepal plan campaigns, create useful content, and track what brings in inquiries. Book a marketing consultation.",
   alternates: { canonical: "/" },
 };
 
@@ -23,10 +23,10 @@ export default function Home() {
       <div>
         <p className="eyebrow">Marketing consulting by Ekta Upadhyay</p>
         <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">
-          <span className="bg-gradient-to-r from-violet to-cyan bg-clip-text text-transparent">AI digital marketing</span> in Nepal
+          <span className="bg-gradient-to-r from-violet to-cyan bg-clip-text text-transparent">Digital marketing consultant</span> for small businesses in Nepal
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
-          I help small and midsize businesses in Nepal use AI to plan campaigns, create content that answers customer questions, and track what brings in inquiries.
+          I help small teams plan campaigns, create content that answers customer questions, and track what brings in inquiries. I also help you choose where AI can save time.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button href="/contact">Book a Consultation</Button>
