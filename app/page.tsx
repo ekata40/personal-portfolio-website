@@ -1,13 +1,81 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { BlogCard, ServiceCard } from "@/components/cards";
+import { Button, CTA, Heading } from "@/components/ui";
+import { posts } from "@/content/blog-posts";
+import { services } from "@/content/services";
 
 export const metadata: Metadata = {
-  title: { absolute: "Digital Marketing Consultant in Nepal | Ekta Upadhyay" },
-  description: "Ekta Upadhyay is a digital marketing consultant in Nepal. Get custom AI-powered strategies to grow sales for small and midsize businesses in Nepal and abroad.",
+  title: { absolute: "AI Digital Marketing in Nepal | Ekta Upadhyay" },
+  description: "Ekta Upadhyay helps businesses in Nepal use AI for digital marketing. Explore strategy, content, and automation services or book a consultation.",
+  alternates: { canonical: "/" },
 };
 
-import Link from "next/link";
-import {Heading,Button,CTA} from "@/components/ui";
-import {services} from "@/content/services";
-import {posts} from "@/content/blog-posts";
-import {ServiceCard,BlogCard} from "@/components/cards";
-export default function Home(){return <><section className="wrap grid min-h-[650px] items-center gap-12 py-20 lg:grid-cols-[1.1fr_.9fr]"><div><p className="eyebrow">AI-Powered Growth for Modern Brands</p><h1 className="mt-4 text-5xl font-bold tracking-tight sm:text-6xl">Turn smarter marketing into <span className="bg-gradient-to-r from-violet to-cyan bg-clip-text text-transparent">measurable growth.</span></h1><p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">Ekta Upadhyay helps ambitious brands use AI with clarity—building practical strategies, useful content systems, and growth that stays human.</p><div className="mt-8 flex flex-wrap gap-3"><Button href="/contact">Book a Consultation</Button><Button href="/services" secondary>Explore Services</Button></div></div><div className="surface relative aspect-square overflow-hidden rounded-[2rem]"><img className="absolute inset-0 h-full w-full object-cover" src="/ekta-picture.jpg" alt="Ekta Upadhyay, AI digital marketer"/><div className="absolute inset-0 bg-gradient-to-t from-[#090b12] via-[#090b12]/10 to-[#0b455d]/10"/><p className="absolute bottom-8 left-8 max-w-[15rem] text-sm font-medium leading-6 text-white">Strategy that connects data, creativity, and real business momentum.</p></div></section><section className="border-y border-white/10 bg-white/[.025]"><div className="wrap grid grid-cols-2 gap-6 py-7 text-center text-sm font-bold text-slate-200 sm:grid-cols-4"><span>AI Strategy</span><span>Growth Marketing</span><span>Content Systems</span><span>Performance Insights</span></div></section><section className="wrap grid gap-10 py-24 lg:grid-cols-2"><Heading eyebrow="About Digital Ekta" title="Better marketing begins with a clearer next step." text="I combine strategic thinking with practical AI adoption, helping you spend less time guessing and more time building what works."/><div className="surface rounded-3xl p-8"><p className="text-2xl font-semibold leading-9">“The goal isn’t more technology. It’s more thoughtful, useful marketing.”</p><Link className="focus-ring mt-7 inline-block font-bold text-cyan" href="/about">Meet Ekta →</Link></div></section><section className="wrap py-12"><Heading eyebrow="Services" title="Build a smarter marketing engine." text="Choose focused support or create a connected engagement around the opportunities that matter most."/><div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{services.map(s=><ServiceCard key={s.slug} service={s}/>)}</div></section><section className="wrap py-24"><Heading eyebrow="How I work" title="A simple path from signal to scale."/><div className="mt-10 grid gap-5 md:grid-cols-3">{[["01","Discover","Understand your audience, goals, and the constraints worth respecting."],["02","Strategize","Focus the opportunity in a clear, practical action plan."],["03","Scale","Build a rhythm for testing, learning, and sustainable growth."]].map(x=><div className="surface rounded-2xl p-7" key={x[0]}><p className="text-cyan">{x[0]}</p><h3 className="mt-4 text-xl font-bold">{x[1]}</h3><p className="mt-3 leading-7 text-slate-300">{x[2]}</p></div>)}</div></section><section className="wrap py-12"><Heading eyebrow="Latest insights" title="Useful thinking for modern marketers."/><div className="mt-10 grid gap-5 md:grid-cols-3">{posts.slice(0,3).map(p=><BlogCard key={p.slug} post={p}/>)}</div></section><CTA/></>}
+const process = [
+  { title: "Discover", description: "Review your audience, goals, and current marketing to decide where to focus." },
+  { title: "Plan", description: "Choose the channels, content, and AI tools that fit your goals and resources." },
+  { title: "Improve", description: "Track what brings in inquiries and use the results to decide what to adjust." },
+];
+
+export default function Home() {
+  return <>
+    <section className="wrap grid min-h-[650px] items-center gap-12 py-20 lg:grid-cols-[1.1fr_.9fr]">
+      <div>
+        <p className="eyebrow">Marketing consulting by Ekta Upadhyay</p>
+        <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">
+          <span className="bg-gradient-to-r from-violet to-cyan bg-clip-text text-transparent">AI digital marketing</span> in Nepal
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
+          I help small and midsize businesses in Nepal use AI to plan campaigns, create content that answers customer questions, and track what brings in inquiries.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button href="/contact">Book a Consultation</Button>
+          <Button href="/services" secondary>Explore Services</Button>
+        </div>
+      </div>
+      <div className="surface relative aspect-square overflow-hidden rounded-[2rem]">
+        <img className="absolute inset-0 h-full w-full object-cover" src="/ekta-picture.jpg" alt="Portrait of Ekta Upadhyay" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090b12] via-[#090b12]/10 to-[#0b455d]/10" />
+      </div>
+    </section>
+
+    <section className="border-y border-white/10 bg-white/[.025]">
+      <div className="wrap grid grid-cols-2 gap-6 py-7 text-center text-sm font-bold text-slate-200 sm:grid-cols-4">
+        <span>AI Strategy</span><span>Growth Marketing</span><span>Content Systems</span><span>Performance Insights</span>
+      </div>
+    </section>
+
+    <section className="wrap grid gap-10 py-24 lg:grid-cols-2">
+      <Heading as="h2" eyebrow="About" title="Meet your marketing consultant" text="I help you decide where AI fits into your marketing and give your team a plan it can manage." />
+      <div className="surface rounded-3xl p-8">
+        <p className="text-2xl font-semibold leading-9">“The goal isn’t more technology. It’s more thoughtful, useful marketing.”</p>
+        <Link className="focus-ring mt-7 inline-block font-bold text-cyan" href="/about">About Ekta Upadhyay →</Link>
+      </div>
+    </section>
+
+    <section className="wrap py-12">
+      <Heading as="h2" title="Digital marketing services" text="Get help with a specific task, such as planning content or automating follow-ups, or build a strategy across channels." />
+      <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {services.map(service => <ServiceCard key={service.slug} service={service} />)}
+      </div>
+    </section>
+
+    <section className="wrap py-24">
+      <Heading as="h2" title="How consulting works" />
+      <div className="mt-10 grid gap-5 md:grid-cols-3">
+        {process.map(step => <div className="surface rounded-2xl p-7" key={step.title}>
+          <h3 className="text-xl font-bold">{step.title}</h3>
+          <p className="mt-3 leading-7 text-slate-300">{step.description}</p>
+        </div>)}
+      </div>
+    </section>
+
+    <section className="wrap py-12">
+      <Heading as="h2" title="Latest marketing insights" text="Read practical advice on using AI, planning content, and tracking your marketing." />
+      <div className="mt-10 grid gap-5 md:grid-cols-3">
+        {posts.slice(0, 3).map(post => <BlogCard key={post.slug} post={post} />)}
+      </div>
+    </section>
+    <CTA />
+  </>;
+}
