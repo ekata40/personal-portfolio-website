@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { BlogCard, ServiceCard } from "@/components/cards";
+import { StructuredData } from "@/components/structured-data";
 import { Button, CTA, Heading } from "@/components/ui";
 import { posts } from "@/content/blog-posts";
 import { services } from "@/content/services";
+import { site } from "@/content/site";
+import portrait from "@/public/ekta-picture.jpg";
 
 export const metadata: Metadata = {
   title: { absolute: "Digital Marketing Consultant for Small Businesses in Nepal" },
@@ -19,6 +23,13 @@ const process = [
 
 export default function Home() {
   return <>
+    <StructuredData data={{
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: site.name,
+      url: new URL("/", site.url).href,
+      publisher: { "@type": "Person", name: site.person, url: new URL("/about", site.url).href },
+    }} />
     <section className="wrap grid min-h-[650px] items-center gap-12 py-20 lg:grid-cols-[1.1fr_.9fr]">
       <div>
         <p className="eyebrow">Marketing consulting by Ekta Upadhyay</p>
@@ -34,7 +45,7 @@ export default function Home() {
         </div>
       </div>
       <div className="surface relative aspect-square overflow-hidden rounded-[2rem]">
-        <img className="absolute inset-0 h-full w-full object-cover" src="/ekta-picture.jpg" alt="Portrait of Ekta Upadhyay" />
+        <Image className="absolute inset-0 h-full w-full object-cover" src={portrait} alt="Portrait of Ekta Upadhyay" sizes="(min-width: 1152px) 482px, (min-width: 1024px) 43vw, calc(100vw - 2rem)" priority />
         <div className="absolute inset-0 bg-gradient-to-t from-[#090b12] via-[#090b12]/10 to-[#0b455d]/10" />
       </div>
     </section>

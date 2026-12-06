@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogCard } from "@/components/cards";
+import { StructuredData } from "@/components/structured-data";
 import { CTA } from "@/components/ui";
 import { type ArticleBlock, postBySlug, posts } from "@/content/blog-posts";
 import { site } from "@/content/site";
@@ -61,6 +63,16 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   const sections = post.body.flatMap(block => typeof block !== "string" && block.type === "h2" ? [block] : []);
 
   return <>
+    <StructuredData data={{
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: post.title,
+      description: post.seoDescription ?? post.excerpt,
+      mainEntityOfPage: new URL(`/blog/${post.slug}`, site.url).href,
+      author: { "@type": "Person", name: site.person, url: new URL("/about", site.url).href },
+      ...(post.publishedAt && { datePublished: post.publishedAt }),
+      ...(post.image && { image: new URL(post.image.src, site.url).href }),
+    }} />
     <article className="wrap py-14">
       <Link className="focus-ring text-sm text-cyan" href="/blog">← All insights</Link>
       <p className="eyebrow mt-10">{post.category} · {post.read}</p>
@@ -69,7 +81,7 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
       <p className="mt-5 text-sm text-slate-400">
         {post.publishedAt ? <time dateTime={post.publishedAt}>{post.date}</time> : post.date} · By {site.person}
       </p>
-      {post.image && <img className="mt-10 h-auto w-full rounded-3xl border border-white/10" src={post.image} alt="" />}
+      {post.image && <Image className="mt-10 h-auto w-full rounded-3xl border border-white/10" src={post.image.src} width={post.image.width} height={post.image.height} alt={post.image.alt} sizes="(min-width: 1152px) 1120px, calc(100vw - 2rem)" />}
       <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_220px]">
         <div className={sections.length ? "prose space-y-4" : "prose"}>
           {post.body.map(renderBlock)}
@@ -93,8 +105,9 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
       </div>
     </article>
     <section className="wrap py-10">
-      <p className="eyebrow">Keep reading</p>
-      <div className="mt-5 grid gap-5 md:grid-cols-2">{related.map(item => <BlogCard key={item.slug} post={item} />)}</div>
+      {post.category === "AI Strategy" && <Link className="focus-ring mb-6 inline-block font-bold text-cyan" href="/services/ai-marketing-strategy">Explore AI marketing strategy consulting →</Link>}
+      <h2 className="eyebrow">Keep reading</h2>
+      <div className="mt-5 grid gap-5 md:grid-cols-2">{related.map(item => <BlogCard key={item.slug} post={item} sizes="(min-width: 1152px) 550px, (min-width: 768px) 48vw, calc(100vw - 2rem)" />)}</div>
     </section>
     <CTA />
   </>;

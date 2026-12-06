@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { CTA, Heading } from "@/components/ui";
+import portrait from "@/public/ekta-picture.jpg";
 
 export const metadata: Metadata = {
   title: { absolute: "About Ekta Upadhyay | AI Digital Marketing in Nepal" },
@@ -17,10 +19,11 @@ export default function About() {
       />
       <div className="mt-14 grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
         <figure className="surface min-h-80 overflow-hidden rounded-3xl">
-          <img
+          <Image
             className="h-full min-h-80 w-full object-cover"
-            src="/ekta-picture.jpg"
+            src={portrait}
             alt="Portrait of Ekta Upadhyay"
+            sizes="(min-width: 1152px) 432px, (min-width: 1024px) 39vw, calc(100vw - 2rem)"
           />
         </figure>
         <div className="prose space-y-4">
