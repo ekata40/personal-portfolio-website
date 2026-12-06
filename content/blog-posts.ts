@@ -1,4 +1,15 @@
-export type Post = {slug:string;title:string;excerpt:string;category:string;date:string;read:string;image:string;body:string[]};
+export type Post = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  date: string;
+  read: string;
+  image: string;
+  body: string[];
+  seoTitle?: string;
+  seoDescription?: string;
+};
 export const posts:Post[]=[
  {slug:"ai-marketing-that-earns-trust",title:"AI marketing that earns trust, not just attention",excerpt:"A practical framework for using AI while keeping your brand voice credible and human.",category:"AI Strategy",date:"August 6, 2026",read:"6 min read",image:"/featured-ai.jpg",body:["AI is most useful when it helps a team make better choices—not when it produces more noise.","Start with the moments where your customers need clarity. Then design a workflow that protects your point of view and makes room for human judgment.","A good system has three ingredients: a distinct source of insight, clear review standards, and a feedback loop from performance to creative decisions."]},
  {slug:"content-system-that-scales",title:"How to build a content system that scales with your business",excerpt:"Move beyond a frantic publishing calendar with a system built around useful ideas.",category:"Content Systems",date:"July 29, 2026",read:"5 min read",image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85",body:["Scale is not simply more posts. It is a dependable way to turn meaningful expertise into the right formats for the right people.","Map your core ideas first, then give each one a purpose across the customer journey."]},

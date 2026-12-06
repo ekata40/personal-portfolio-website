@@ -19,6 +19,14 @@ Copy `.env.example` to `.env.local` and replace `NEXT_PUBLIC_SITE_URL` before de
 
 The contact form validates in the browser and posts to `/api/contact`. The API validates/sanitizes again and has a honeypot field. Add an email or CRM provider in `app/api/contact/route.ts` using `CONTACT_TO_EMAIL` and `EMAIL_PROVIDER_API_KEY`; no message is claimed as sent unless a provider is configured.
 
+### Publishing a blog article with Codex
+
+Give Codex the final article text, title, short description, category, publication date, read time, and featured image. Use this prompt with your content:
+
+> Add this article to the top of `content/blog-posts.ts`. Use a unique lowercase, hyphenated slug. Use my title and summary for the article card, and the supplied SEO title and meta description as `seoTitle` and `seoDescription` if provided. Save any supplied local image under `public` and reference it from the article. Keep existing posts and slugs. Build the site and verify the new article, its canonical URL, and its sitemap entry.
+
+The first article is featured on the listing. If you omit the optional SEO fields, the article title and short description are used. Deploy the site to publish the article at `/blog/<slug>` and include its URL in the sitemap automatically.
+
 ## Deployment
 
 Deploy to any Next.js-compatible host. Set the environment variables in the host dashboard and update the public site URL for canonical metadata, sitemap, and robots output.
