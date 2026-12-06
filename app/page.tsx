@@ -45,7 +45,14 @@ export default function Home() {
         </div>
       </div>
       <div className="surface relative aspect-square overflow-hidden rounded-[2rem]">
-        <Image className="absolute inset-0 h-full w-full object-cover" src={portrait} alt="Portrait of Ekta Upadhyay" sizes="(min-width: 1152px) 482px, (min-width: 1024px) 43vw, calc(100vw - 2rem)" priority />
+        <Image
+          className="absolute inset-0 h-full w-full object-cover"
+          src={portrait}
+          alt="Portrait of Ekta Upadhyay"
+          sizes="(min-width: 1152px) 482px, (min-width: 1024px) 43vw, calc(100vw - 2rem)"
+          priority
+          fetchPriority="high"
+        />
         <div className="absolute inset-0 bg-gradient-to-t from-[#090b12] via-[#090b12]/10 to-[#0b455d]/10" />
       </div>
     </section>
