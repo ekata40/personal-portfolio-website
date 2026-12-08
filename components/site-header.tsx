@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { site } from "@/content/site";
-import logo from "@/public/ekta-unity-logo.png";
+import logo from "@/public/the-unity-logo.png";
 import { Button } from "./ui";
 
 export function SiteHeader() {
